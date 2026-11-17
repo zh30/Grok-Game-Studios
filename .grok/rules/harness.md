@@ -1,6 +1,6 @@
 # Grok harness
 
-This repository is Claude Code Game Studios. Grok loads its rules, its 74 skills, and its 49 agents. Run the skill the user invoked. Where that skill names a Claude tool, call the Grok tool.
+This repository is Claude Code Game Studios. Grok loads its rules, its 78 skills, and its 49 agents. Run the skill the user invoked. Where that skill names a Claude tool, call the Grok tool.
 
 Start `grok` in the directory that holds `CLAUDE.md` and `project.yaml`.
 
