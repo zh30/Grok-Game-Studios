@@ -1,8 +1,8 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Grok Game Studios</h1>
   <p align="center">
-    Describe a game. Claude Code asks a few questions, writes a one-page brief,
-    and builds a playable browser game from it.
+    An indie starter for the Grok CLI. Describe a game. Grok asks a few questions,
+    writes a one-page brief, and builds a playable browser game from it.
     <br />
     Then you change it, grow it and finish it, one step at a time.
   </p>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
+  <a href="#在-grok-里用"><img src="https://img.shields.io/badge/runs%20in-Grok%20CLI-111111" alt="Runs in the Grok CLI"></a>
   <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
   <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
@@ -19,7 +19,7 @@
 
 ## Make me a game
 
-Open Claude Code in a copy of this repository and say what you want:
+Open this repository in the Grok CLI and say what you want:
 
 ```
 /prototype a fishing game where the rare fish only bite at dusk
@@ -107,7 +107,7 @@ clutter, not evidence.
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Claude Code](https://code.claude.com/docs/en/setup) — the native installer is recommended (`npm install -g @anthropic-ai/claude-code` also works, on Node.js 22+)
+- [Grok CLI](https://x.ai/) — start it in this folder with `grok`. This fork is the indie starter for that session
 - [Python 3](https://www.python.org/) — reads `project.yaml` for every skill and hook; without it every setting silently falls back to its default
 - Bash — runs every hook; built into macOS and Linux, and on Windows it comes with [Git for Windows](https://git-scm.com/downloads/win). Without it on Windows the hooks skip themselves, and session start says their checks are off
 - **Chrome, Edge or Chromium** — `/prototype` plays and screenshots each game in it; without one, those checks say they were not assessed
@@ -119,21 +119,23 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
 1. **Clone or use as template**:
    ```bash
-   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
+   git clone https://github.com/zh30/Grok-Game-Studios.git my-game
    cd my-game
    ```
 
-2. **Open Claude Code in the project's root folder** (the one holding
-   `CLAUDE.md` and `project.yaml`) and start a session:
+2. **Open Grok in the project's root folder** (the one holding `CLAUDE.md`
+   and `project.yaml`) and start a session:
    ```bash
-   claude
+   grok
    ```
    Starting it in a subfolder such as `src/` skips the project's hooks, deny
    rules and ask-first permission mode.
 
-3. **Type `/prototype` and your idea**, or **run `/start`**, which asks where
-   you are (make me a game, an idea or none yet, clear design, existing work)
-   and guides you to the right workflow. No assumptions.
+3. **Say the game, or type `/prototype` and your idea**, or **run `/start`**,
+   which asks where you are (make me a game, an idea or none yet, clear design,
+   existing work) and guides you to the right workflow. No assumptions. The
+   usual first command is `/prototype`, then you play the browser game it
+   builds.
 
    Other ways in:
    - `/next-step` — names the one next step wherever you are
@@ -143,7 +145,7 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
 ## 在 Grok 里用
 
-上一节是上游模板的 Claude Code 启动方式。用 Grok 时，在持有 `CLAUDE.md` 和 `project.yaml` 的目录执行：
+上面是独立开发者在 Grok CLI 里的启动方式：在持有 `CLAUDE.md` 和 `project.yaml` 的目录执行 `grok`，然后说一句游戏，或运行 `/prototype`。这一节是同一会话要遵守的操作约定。用上游的 Claude Code 时，把第 2 步的 `grok` 换成 `claude`，克隆地址用 [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)。在持有 `CLAUDE.md` 和 `project.yaml` 的目录执行：
 
 ```bash
 grok
@@ -157,7 +159,7 @@ Start `grok` in the directory that holds `CLAUDE.md` and `project.yaml`.
 
 An agent team in this project is the orchestrator spawning specialists in this session with `spawn_subagent`, not `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`.
 
-游戏资产的图像和视频生成走 `/produce-asset`。先用 `/asset-spec` 写出规格并批准，再运行 `/produce-asset ASSET-012`。它在每次生成前询问，并把接受的结果写入引擎资源目录。
+游戏资产的图像和视频生成走 `/produce-asset`。需要 3D 素素材（网格或 `.glb`）时，同一步骤只启动 Blender 写出基础网格；静帧、序列帧、视频、界面和音频不会启动 Blender。先用 `/asset-spec` 写出规格并批准，再运行 `/produce-asset ASSET-012`。它在每次生成前询问，并把接受的结果写入引擎资源目录。
 
 写文件前按 `CLAUDE.md` 的协作协议询问 "May I write this to [filepath]?"。钩子即使也会运行，这条询问仍然要做。不要重做 `.claude/settings.json` 里的钩子或拒绝规则。它们有没有载入，以 `grok inspect` 为准。该文件里 PowerShell 前缀的拒绝规则不生效。技能正文里的 `!` 行、`${CLAUDE_SKILL_DIR}` 和 `$ARGUMENTS` 是字面文本，Grok 不会执行。技能若写了块未渲染时怎么做，就按那段做，否则用 `run_terminal_command` 自己跑。`/setup-engine` 未渲染时的回退是 `workflow: minimal`。`model: opus`、`model: sonnet` 和 `model: haiku` 都指本会话的模型。
 
